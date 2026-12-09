@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(~/code/primo-data/**)"
+    ],
+    "ask": [
+      "Bash(uv run primo submit *)",
+      "Bash(git push *)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 2; fail=0; r=$(uv run ruff check . 2>&1) || { printf 'ruff check failed:\\n%s\\n' \"$r\" >&2; fail=1; }; t=$(uv run pytest -q 2>&1); rc=$?; [ \"$rc\" -eq 0 ] || [ \"$rc\" -eq 5 ] || { printf 'pytest failed:\\n%s\\n' \"$t\" >&2; fail=1; }; [ \"$fail\" -eq 0 ] || exit 2",
+            "timeout": 300,
+            "statusMessage": "Running ruff check and pytest..."
+          }
+        ]
+      }
+    ]
+  }
+}

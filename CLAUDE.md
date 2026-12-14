@@ -21,3 +21,6 @@ Raw gene features (like HVG) need `--representation gene_space`. Embeddings don'
 ## Checks
     uv run ruff check .
     uv run ruff format .
+
+## Git
+- Before creating a branch, pull main.

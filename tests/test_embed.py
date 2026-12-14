@@ -55,3 +55,18 @@ def test_embed_defaults_match_log_cpm_pca50():
     X = rng.poisson(lam=20, size=(60, 100)).astype(np.float64)
     expected = PCA(n_components=50, random_state=0).fit_transform(np.log2(cpm(X) + 1))
     np.testing.assert_allclose(embed(X), expected)
+
+
+def test_full_rank_reconstruction_equals_centered_input():
+    X = _counts()
+    x_log = np.log2(cpm(X) + 1)
+    out = embed(X, n_components=X.shape[0] - 1, reconstruct=True)
+    np.testing.assert_allclose(out, x_log - x_log.mean(axis=0), atol=1e-10)
+
+
+def test_reconstruction_has_rank_k_in_filtered_gene_space():
+    rng = np.random.default_rng(3)
+    X = rng.poisson(lam=20, size=(30, 100)).astype(np.float64)
+    out = embed(X, n_components=5, top_genes=40, reconstruct=True)
+    assert out.shape == (30, 40)
+    assert np.linalg.matrix_rank(out) == 5

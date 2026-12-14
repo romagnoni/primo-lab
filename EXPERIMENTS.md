@@ -69,7 +69,7 @@ This fits the whitening explanation: each extra whitened PC adds a noise directi
 
 ## 2026-12-14: Leaderboard calibration (public vs hidden tasks)
 
-The HVG-1200-genes baseline on the bulk-RNA leaderboard (board v0.1.7), compared with our local `results/hvg.json`. The board's "Public tasks" switch gives all 59 tasks (on) or the 43 hidden ones (off). The difference in task counts is exactly our 16 public tasks, so the public-only leaderboard score follows from the two boards. Task counts are in brackets.
+The HVG-1200-genes baseline on the current bulk-RNA leaderboard, read on 2026-12-14, compared with our local `results/hvg.json`. The board's "Public tasks" switch gives all 59 tasks (on) or the 43 hidden ones (off). The difference in task counts is exactly our 16 public tasks, so the public-only leaderboard score follows from the two boards. Task counts are in brackets.
 
 | Category (metric) | Board, all 59 | Board, hidden (43) | Board, public only (derived) | Local public (16) | Hidden − public |
 |---|---|---|---|---|---|

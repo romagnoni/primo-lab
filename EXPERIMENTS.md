@@ -66,3 +66,19 @@ The gap is essentially closed.
 Fewer components hurt less down to about k = 10–20, and k = 5 is too few for prognosis and clinical. Perturbation improves all the way down to k = 5. That task's datasets have only 23 and 36 samples, so k = 50 and k = 200 are both capped at n − 1 there.
 
 This fits the whitening explanation: each extra whitened PC adds a noise direction that weighs as much as the signal directions.
+
+## 2026-12-14: Leaderboard calibration (public vs hidden tasks)
+
+The HVG-1200-genes baseline on the bulk-RNA leaderboard (board v0.1.7), compared with our local `results/hvg.json`. The board's "Public tasks" switch gives all 59 tasks (on) or the 43 hidden ones (off). The difference in task counts is exactly our 16 public tasks, so the public-only leaderboard score follows from the two boards. Task counts are in brackets.
+
+| Category (metric) | Board, all 59 | Board, hidden (43) | Board, public only (derived) | Local public (16) | Hidden − public |
+|---|---|---|---|---|---|
+| clinical_scores (Pearson) | 0.472 (20) | 0.475 (14) | 0.465 | 0.465 (6) | +0.010 |
+| treatment_outcome (AUROC) | 0.634 (16) | 0.634 (13) | 0.634 | 0.636 (3) | −0.002 |
+| prognosis (AUROC) | 0.714 (7) | 0.727 (4) | 0.697 | 0.697 (3) | +0.030 |
+| endotype (AUROC) | 0.799 (9) | 0.770 (7) | 0.901 | 0.901 (2) | −0.131 |
+| perturbation (centered Spearman) | 0.346 (7) | 0.340 (5) | 0.361 | 0.361 (2) | −0.021 |
+
+- **Local scoring matches the board.** Every category agrees within the board's 3-decimal rounding.
+- **Endotype is the caveat.** The two public endotype tasks are near the ceiling (t039 0.873, t043 0.929), while the 7 hidden ones average 0.770. Public endotype results say little about the hidden endotype tasks. For example, recon-50 vs HVG (0.891 vs 0.901) can't be read as hidden-task performance.
+- **The other gaps aren't clear differences.** The board gives only category means for hidden tasks, so the 2×sd rule can't be applied. Compared with how much the public tasks vary among themselves within a category (sd 0.17 clinical, 0.08 treatment outcome, 0.04 prognosis, 0.01 perturbation), they come down to which tasks happen to be public. Perturbation is the least certain, with 2 public tasks behind it.

@@ -34,8 +34,13 @@ def embed(
     n_components: int = 50,
     top_genes: int | None = None,
     scale: bool = False,
+    reconstruct: bool = False,
 ) -> np.ndarray:
-    """X: samples x genes raw counts. Returns samples x components."""
+    """X: samples x genes raw counts.
+
+    Returns samples x components, or with reconstruct the centered rank-k
+    reconstruction Z @ V^T, samples x genes (after any gene filter).
+    """
     x = np.log2(cpm(X) + 1)
     if top_genes is not None:
         x = select_top_variable_genes(x, top_genes)
@@ -43,7 +48,10 @@ def embed(
         x = standardize_genes(x)
     n_comp = min(n_components, X.shape[0] - 1)
     pca = PCA(n_components=n_comp, random_state=0)
-    return pca.fit_transform(x)
+    z = pca.fit_transform(x)
+    if reconstruct:
+        return z @ pca.components_
+    return z
 
 
 def parse_args() -> argparse.Namespace:
@@ -51,6 +59,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--n-components", type=int, default=50)
     parser.add_argument("--top-genes", type=int, default=None)
     parser.add_argument("--scale", action="store_true", help="z-score each gene")
+    parser.add_argument(
+        "--reconstruct",
+        action="store_true",
+        help="output the centered rank-k reconstruction Z @ V^T in gene space",
+    )
     parser.add_argument("--name", default="pca50", help="submission_<name>.parquet")
     return parser.parse_args()
 
@@ -66,6 +79,7 @@ def main() -> None:
             n_components=args.n_components,
             top_genes=args.top_genes,
             scale=args.scale,
+            reconstruct=args.reconstruct,
         )
         df = pd.DataFrame(Z, columns=[f"e{i}" for i in range(Z.shape[1])])
         df.insert(0, "sample_id", adata.obs_names.to_list())

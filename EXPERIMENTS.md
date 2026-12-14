@@ -51,7 +51,9 @@ The gap is essentially closed.
 **Conclusion:** the gap came from whitening the PCs, not from losing information beyond 50 components.
 
 ### Sweep: plain PCA, sphere scoring, k = 5…200
-Plot: `results/pca_sweep.png`, made by `plot_sweep.py`. `results/` is gitignored, so regenerate it from the result JSONs.
+![Category score vs number of PCA components, with HVG-1200 as a reference line](figures/pca_sweep.png)
+
+`plot_sweep.py` writes the plot to `results/pca_sweep.png` (gitignored), and the committed copy is in `figures/`. To redraw it, run `plot_sweep.py` again after the result JSONs are regenerated, then copy the new plot into `figures/`.
 
 | Category | k=5 | k=10 | k=20 | k=50 | k=200 | HVG |
 |---|---|---|---|---|---|---|

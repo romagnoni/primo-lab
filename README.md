@@ -1,20 +1,19 @@
 # primo-lab
 
+A learning project: regaining hands-on practice with agentic coding on a public benchmark.
 Experiments with simple embeddings of bulk RNA-seq on the
 [PRIMO](https://huggingface.co/spaces/PRIMOmics/primo-eval) omics benchmark, scored
-locally on its 16 public bulk-RNA tasks with primo-eval v0.1.7. The question so far
-is why a PCA embedding (log2 CPM + PCA-50) scores below the benchmark's HVG-1200
+locally on its 16 public bulk-RNA tasks with primo-eval v0.1.7. I investigated why a PCA embedding (log2 CPM + PCA-50) scores below the benchmark's HVG-1200
 baseline, which is just the log2 CPM of the 1,200 most variable genes. The answer
-appears to be the way the benchmark's probe scales features, not information lost
-by PCA. None of the variants here beats the HVG baseline. The best one roughly
-matches it.
+appears to lie in the way the benchmark's probe scales features, and not in information lost
+by PCA. None of the variants here beats the HVG baseline, the best one roughly
+matching it.
 
 ## Finding
 
 The benchmark's linear probe standardizes every feature before fitting ridge or L2
 logistic regression. Principal components are uncorrelated, so standardizing them
-whitens them. The penalty then treats PC50 the same as PC1, and the low-variance,
-mostly noisy components count as much as the leading ones. HVG genes stay correlated
+whitens them. All components then enter the penalty on an equal footing, so the low-variance, mostly noisy ones count as much as the leading ones. HVG genes stay correlated
 after standardizing, so ridge still shrinks the low-variance directions, which acts
 like a soft, variance-weighted PCA.
 
@@ -43,6 +42,7 @@ embedding scoring (each row put on the unit sphere) unless marked.
 | PCA-200 | 0.204 | 0.532 | 0.610 | 0.735 | 0.051 |
 | Top 1200 genes, then PCA-50 | 0.311 | 0.643 | 0.658 | 0.792 | 0.059 |
 | Z-scored genes, then PCA-50 | 0.393 | 0.577 | 0.691 | 0.753 | 0.062 |
+| PCA-5 | 0.343 | 0.614 | 0.608 | 0.833 | 0.289 |
 | PCA-10 | 0.422 | 0.638 | 0.685 | 0.874 | 0.268 |
 | PCA-20 | 0.427 | 0.704 | 0.678 | 0.856 | 0.183 |
 | Recon-50 | 0.445 | 0.654 | 0.701 | 0.891 | 0.350 |
